@@ -1,0 +1,567 @@
+<!DOCTYPE html>
+<html lang="es">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>Imergi - Portafolio de Servicios</title>
+        <link rel="icon" type="image/png" href="logo_rosa_favicon.png" />
+        <meta name="color-scheme" content="light" />
+        <script src="assets/css/tailwind.min.js"></script>
+        <link href="assets/css/dm-sans.css" rel="stylesheet" />
+        <link rel="stylesheet" href="assets/css/font-awesome.min.css" />
+        <script>
+            // Asegurar que las imágenes se carguen antes de imprimir
+            window.addEventListener('beforeprint', function () {
+                const images = document.querySelectorAll('img');
+                images.forEach((img) => {
+                    if (!img.complete) {
+                        img.src = img.src; // Forzar recarga si no está completa
+                    }
+                });
+            });
+        </script>
+
+        <script>
+            tailwind.config = {
+                theme: {
+                    extend: {
+                        colors: {
+                            imergi: {
+                                magenta: '#FF0078',
+                                darkblue: '#00194B',
+                                purple: '#7832FF',
+                                pink: '#FF96FF',
+                                yellow: '#FFBE00',
+                                gray: '#F3F4F6',
+                            },
+                        },
+                        fontFamily: {
+                            sans: ['Arial', 'sans-serif'],
+                            display: ['"DM Sans"', 'sans-serif'],
+                        },
+                        backgroundImage: {
+                            'code-pattern':
+                                "url(\"data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%237832FF' fill-opacity='0.05'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E\")",
+                        },
+                    },
+                },
+            };
+        </script>
+        <style>
+            * {
+                -webkit-print-color-adjust: exact !important;
+                print-color-adjust: exact !important;
+                color-adjust: exact !important;
+            }
+            body {
+                -webkit-print-color-adjust: exact;
+                print-color-adjust: exact;
+                margin: 0;
+                padding: 0;
+            }
+            .page-break {
+                page-break-after: always;
+                break-after: page;
+            }
+            .logo-img {
+                max-height: 120px;
+                height: auto;
+                width: auto;
+                object-fit: contain;
+                display: block;
+            }
+            @media print {
+                @page {
+                    size: A4;
+                    margin: 0;
+                }
+                * {
+                    -webkit-print-color-adjust: exact !important;
+                    print-color-adjust: exact !important;
+                    color-adjust: exact !important;
+                }
+                html,
+                body {
+                    width: 210mm;
+                    min-height: 100vh;
+                    margin: 0;
+                    padding: 0;
+                    background: white !important;
+                    -webkit-print-color-adjust: exact;
+                    print-color-adjust: exact;
+                }
+                .page-break {
+                    page-break-after: always;
+                    break-after: page;
+                    margin-bottom: 0;
+                }
+                .logo-img {
+                    max-height: 100px;
+                    -webkit-print-color-adjust: exact !important;
+                    print-color-adjust: exact !important;
+                }
+                header {
+                    page-break-inside: avoid;
+                    break-inside: avoid;
+                }
+                img {
+                    max-width: 100%;
+                    height: auto;
+                    -webkit-print-color-adjust: exact !important;
+                    print-color-adjust: exact !important;
+                    page-break-inside: avoid;
+                }
+                /* Preservar todos los colores y fondos */
+                div,
+                section,
+                header,
+                footer {
+                    -webkit-print-color-adjust: exact !important;
+                    print-color-adjust: exact !important;
+                    background-color: inherit !important;
+                }
+                /* Preservar sombras */
+                .shadow-2xl,
+                .shadow-xl,
+                .shadow-lg,
+                .shadow-md,
+                .shadow {
+                    box-shadow: inherit !important;
+                }
+                /* Evitar cortes en elementos importantes */
+                h1,
+                h2,
+                h3,
+                h4,
+                h5,
+                h6 {
+                    page-break-after: avoid;
+                    break-after: avoid;
+                    page-break-inside: avoid;
+                    break-inside: avoid;
+                }
+                p,
+                li {
+                    orphans: 3;
+                    widows: 3;
+                }
+                /* Mantener elementos juntos */
+                .flex,
+                .grid {
+                    page-break-inside: avoid;
+                    break-inside: avoid;
+                }
+                /* Asegurar que los gradientes se muestren */
+                .bg-gradient-to-t {
+                    background-image: inherit !important;
+                    -webkit-print-color-adjust: exact !important;
+                    print-color-adjust: exact !important;
+                }
+                /* Preservar opacidad */
+                .opacity-10,
+                .opacity-20,
+                .opacity-50,
+                .opacity-70 {
+                    opacity: inherit !important;
+                }
+                /* Asegurar que los contenedores mantengan su diseño */
+                .max-w-5xl {
+                    max-width: 100% !important;
+                    margin-left: auto !important;
+                    margin-right: auto !important;
+                }
+                /* Preservar bordes redondeados */
+                .rounded,
+                .rounded-lg,
+                .rounded-xl,
+                .rounded-2xl,
+                .rounded-full {
+                    border-radius: inherit !important;
+                }
+                /* Asegurar que los colores de Tailwind se mantengan */
+                [class*='bg-'],
+                [class*='text-'] {
+                    -webkit-print-color-adjust: exact !important;
+                    print-color-adjust: exact !important;
+                }
+            }
+            /* Custom Logo Construction based on Manual */
+            .logo-text {
+                font-family: 'DM Sans', sans-serif;
+                font-weight: 500;
+                letter-spacing: -0.03em;
+            }
+            .logo-icon {
+                font-weight: 700;
+                letter-spacing: -0.05em;
+            }
+            .clip-slant {
+                clip-path: polygon(0 0, 100% 0, 100% 85%, 0 100%);
+            }
+            .clip-slant-reverse {
+                clip-path: polygon(0 15%, 100% 0, 100% 100%, 0 100%);
+            }
+        </style>
+    </head>
+    <body class="bg-gray-50 text-gray-800 font-sans antialiased">
+        <!-- PAGE 1: PORTADA -->
+        <div class="max-w-5xl mx-auto bg-white shadow-2xl overflow-hidden min-h-[800px] page-break relative">
+            <!-- Background Pattern Elements -->
+            <div class="absolute top-0 right-0 p-10 opacity-10 font-display text-9xl font-bold text-imergi-purple select-none overflow-hidden">
+                &lt; / &gt; _
+            </div>
+
+            <!-- Header / Nav -->
+            <header class="flex justify-between items-center p-8 md:p-12">
+                <!-- Logo -->
+                <div class="flex items-center select-none">
+                    <img src="logo_rosa.png" alt="Imergi - Innovación y Tecnología" class="logo-img" loading="eager" />
+                </div>
+                <div class="hidden md:block text-right text-sm text-imergi-darkblue font-display">
+                    <p>Innovación & Tecnología</p>
+                    <p class="font-bold">Portafolio 2025</p>
+                </div>
+            </header>
+
+            <!-- Hero Content -->
+            <div class="px-8 md:px-12 pb-12 pt-4 flex flex-col md:flex-row items-center gap-10">
+                <div class="w-full md:w-1/2 z-10">
+                    <div class="inline-block bg-imergi-purple/10 text-imergi-purple px-3 py-1 rounded-full text-sm font-bold mb-4 font-display">
+                        SOLUCIONES DIGITALES
+                    </div>
+                    <h1 class="text-5xl md:text-6xl font-display font-bold text-imergi-darkblue leading-tight mb-6">
+                        Innovación, diseño y
+                        <span class="text-imergi-magenta">desarrollo</span>
+                        de tus ideas.
+                    </h1>
+                    <p class="text-lg text-gray-600 mb-8 leading-relaxed">
+                        Transformamos ideas en resultados de impacto mediante tecnología de vanguardia y coinnovación.
+                    </p>
+                    <div class="flex flex-col gap-2">
+                        <div class="flex items-center gap-3 text-imergi-darkblue font-medium">
+                            <div class="w-8 h-8 rounded-full bg-imergi-magenta flex items-center justify-center text-white text-xs">
+                                <i class="fas fa-envelope"></i>
+                            </div>
+                            info@imergi.com
+                        </div>
+                        <div class="flex items-center gap-3 text-imergi-darkblue font-medium">
+                            <div class="w-8 h-8 rounded-full bg-imergi-magenta flex items-center justify-center text-white text-xs">
+                                <i class="fas fa-phone"></i>
+                            </div>
+                            +57 313 246 0835
+                        </div>
+                        <div class="flex items-center gap-3 text-imergi-darkblue font-medium">
+                            <div class="w-8 h-8 rounded-full bg-imergi-magenta flex items-center justify-center text-white text-xs">
+                                <i class="fas fa-globe"></i>
+                            </div>
+                            www.imergi.com
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Hero Image with Brand Overlay -->
+                <div class="w-full md:w-1/2 relative h-[400px] md:h-[500px] rounded-2xl overflow-hidden shadow-xl group">
+                    <img
+                        src="assets/images/hero-team.jpg"
+                        alt="Equipo tecnológico"
+                        class="w-full h-full object-cover transition duration-700 group-hover:scale-110"
+                    />
+                    <div class="absolute inset-0 bg-gradient-to-t from-imergi-darkblue/90 via-imergi-purple/40 to-transparent"></div>
+                    <div class="absolute bottom-0 left-0 p-8 text-white">
+                        <p class="font-display text-2xl font-bold">Creando el futuro</p>
+                        <div class="h-1 w-12 bg-imergi-yellow mt-2"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Decorative Strip -->
+            <div class="bg-imergi-darkblue h-4 w-full flex items-center justify-center overflow-hidden">
+                <div class="text-imergi-magenta text-xs tracking-[0.5em] font-mono opacity-50">&lt; &gt; / = _ &lt; &gt; / = _ &lt; &gt; / = _</div>
+            </div>
+        </div>
+
+        <!-- PAGE 2: DIFERENCIALES & RESUMEN -->
+        <div class="max-w-5xl mx-auto bg-white shadow-2xl overflow-hidden mt-8 min-h-[800px] page-break relative bg-code-pattern">
+            <div class="flex flex-col md:flex-row h-full">
+                <!-- Sidebar Dark -->
+                <div class="w-full md:w-1/3 bg-imergi-darkblue text-white p-12 flex flex-col justify-center relative overflow-hidden">
+                    <!-- Abstract patterns from manual -->
+                    <div class="absolute -right-10 top-20 text-imergi-purple opacity-20 text-9xl font-bold rotate-12">></div>
+                    <div class="absolute -left-10 bottom-20 text-imergi-magenta opacity-20 text-9xl font-bold -rotate-12"><</div>
+
+                    <h2 class="text-4xl font-display font-bold mb-6 text-imergi-yellow">¿Por qué somos diferentes?</h2>
+                    <p class="text-gray-300 leading-relaxed mb-6 font-light">
+                        En Imergi, creamos soluciones tecnológicas de vanguardia mediante la
+                        <strong>coinnovación</strong>
+                        con nuestros clientes.
+                    </p>
+                    <p class="text-gray-300 leading-relaxed font-light">
+                        Transformamos ideas en servicios y productos modernos que se adaptan a sus necesidades, generando innovación y trascendencia
+                        en el mundo digital.
+                    </p>
+                    <div class="mt-8 pt-8 border-t border-white/10">
+                        <p class="font-display font-bold text-xl">Únete a nosotros</p>
+                        <p class="text-sm text-imergi-pink">para llevar tu empresa al siguiente nivel.</p>
+                    </div>
+                </div>
+
+                <!-- Content Area -->
+                <div class="w-full md:w-2/3 p-12">
+                    <div class="mb-10">
+                        <h3 class="text-3xl font-display font-bold text-imergi-darkblue mb-2">Nuestros Servicios</h3>
+                        <div class="h-1 w-20 bg-imergi-magenta"></div>
+                    </div>
+
+                    <div class="grid grid-cols-1 gap-6">
+                        <!-- Service Card 1 -->
+                        <div class="flex gap-4 items-start p-4 rounded-lg hover:bg-gray-50 transition border-l-4 border-imergi-purple">
+                            <div class="text-imergi-purple text-2xl mt-1"><i class="fas fa-laptop-code"></i></div>
+                            <div>
+                                <h4 class="font-display font-bold text-lg text-imergi-darkblue">Desarrollo de Sistemas</h4>
+                                <p class="text-gray-600 text-sm mt-1">Sitios web, plataformas e-learning y aplicaciones a la medida.</p>
+                            </div>
+                        </div>
+
+                        <!-- Service Card 2 -->
+                        <div class="flex gap-4 items-start p-4 rounded-lg hover:bg-gray-50 transition border-l-4 border-imergi-magenta">
+                            <div class="text-imergi-magenta text-2xl mt-1"><i class="fas fa-university"></i></div>
+                            <div>
+                                <h4 class="font-display font-bold text-lg text-imergi-darkblue">Gobierno Digital</h4>
+                                <p class="text-gray-600 text-sm mt-1">Sedes electrónicas y automatización de trámites.</p>
+                            </div>
+                        </div>
+
+                        <!-- Service Card 3 -->
+                        <div class="flex gap-4 items-start p-4 rounded-lg hover:bg-gray-50 transition border-l-4 border-imergi-yellow">
+                            <div class="text-imergi-yellow text-2xl mt-1"><i class="fas fa-chart-pie"></i></div>
+                            <div>
+                                <h4 class="font-display font-bold text-lg text-imergi-darkblue">Análisis de Datos</h4>
+                                <p class="text-gray-600 text-sm mt-1">Procesamiento, tabulación e informes especializados.</p>
+                            </div>
+                        </div>
+
+                        <!-- Service Card 4 -->
+                        <div class="flex gap-4 items-start p-4 rounded-lg hover:bg-gray-50 transition border-l-4 border-blue-400">
+                            <div class="text-blue-400 text-2xl mt-1"><i class="fas fa-bullhorn"></i></div>
+                            <div>
+                                <h4 class="font-display font-bold text-lg text-imergi-darkblue">Comunicación de Marca</h4>
+                                <p class="text-gray-600 text-sm mt-1">Estrategias creativas orientadas al impacto.</p>
+                            </div>
+                        </div>
+                        <!-- Service Card 5 -->
+                        <div class="flex gap-4 items-start p-4 rounded-lg hover:bg-gray-50 transition border-l-4 border-gray-800">
+                            <div class="text-gray-800 text-2xl mt-1"><i class="fas fa-server"></i></div>
+                            <div>
+                                <h4 class="font-display font-bold text-lg text-imergi-darkblue">Venta de Equipos y Hosting</h4>
+                                <p class="text-gray-600 text-sm mt-1">Equipos tecnológicos, servidores y consultoría TIC.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- PAGE 3: DETALLE SERVICIOS I -->
+        <div class="max-w-5xl mx-auto bg-white shadow-2xl overflow-hidden mt-8 min-h-[800px] page-break relative">
+            <div class="bg-imergi-gray py-12 px-8 md:px-12 clip-slant">
+                <h2 class="text-4xl font-display font-bold text-imergi-darkblue text-center">Soluciones Tecnológicas</h2>
+                <p class="text-center text-gray-600 mt-2 max-w-2xl mx-auto">Potenciamos tu organización con herramientas digitales avanzadas.</p>
+            </div>
+
+            <div class="px-8 md:px-12 py-12 grid grid-cols-1 md:grid-cols-2 gap-12">
+                <!-- Bloque 1 -->
+                <div class="space-y-6">
+                    <div class="relative rounded-xl overflow-hidden h-48 shadow-md">
+                        <img src="assets/images/web-development.jpg" class="w-full h-full object-cover" alt="Desarrollo Web" />
+                        <div class="absolute bottom-0 left-0 bg-white/90 px-4 py-2 font-display font-bold text-imergi-darkblue rounded-tr-lg">
+                            Desarrollo Web
+                        </div>
+                    </div>
+                    <h3 class="text-2xl font-display font-bold text-imergi-magenta">Desarrollo de Sistemas</h3>
+                    <ul class="space-y-3">
+                        <li class="flex items-center gap-3">
+                            <i class="fas fa-check text-imergi-green-500 text-imergi-purple"></i>
+                            Páginas web y Landing Pages
+                        </li>
+                        <li class="flex items-center gap-3">
+                            <i class="fas fa-check text-imergi-green-500 text-imergi-purple"></i>
+                            Sistemas de información a la medida
+                        </li>
+                        <li class="flex items-center gap-3">
+                            <i class="fas fa-check text-imergi-green-500 text-imergi-purple"></i>
+                            Plataformas E-learning
+                        </li>
+                        <li class="flex items-center gap-3">
+                            <i class="fas fa-check text-imergi-green-500 text-imergi-purple"></i>
+                            Intranets corporativas
+                        </li>
+                        <li class="flex items-center gap-3">
+                            <i class="fas fa-check text-imergi-green-500 text-imergi-purple"></i>
+                            Aplicaciones móviles
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- Bloque 2 -->
+                <div class="space-y-6">
+                    <div class="relative rounded-xl overflow-hidden h-48 shadow-md">
+                        <img src="assets/images/government-digital.jpg" class="w-full h-full object-cover" alt="Gobierno Digital" />
+                        <div class="absolute bottom-0 left-0 bg-white/90 px-4 py-2 font-display font-bold text-imergi-darkblue rounded-tr-lg">
+                            Sector Público
+                        </div>
+                    </div>
+                    <h3 class="text-2xl font-display font-bold text-imergi-magenta">Gobierno Digital</h3>
+                    <p class="text-sm text-gray-600 mb-4 text-justify">
+                        Modernizamos tu entidad pública con Sedes Electrónicas eficientes. Simplificamos trámites, aumentamos la transparencia y
+                        mejoramos el servicio ciudadano.
+                    </p>
+                    <ul class="space-y-3">
+                        <li class="flex items-center gap-3">
+                            <i class="fas fa-check text-imergi-green-500 text-imergi-purple"></i>
+                            Digitalización y automatización de trámites
+                        </li>
+                        <li class="flex items-center gap-3">
+                            <i class="fas fa-check text-imergi-green-500 text-imergi-purple"></i>
+                            Sedes Electrónicas
+                        </li>
+                        <li class="flex items-center gap-3">
+                            <i class="fas fa-check text-imergi-green-500 text-imergi-purple"></i>
+                            Ventanilla Única
+                        </li>
+                        <li class="flex items-center gap-3">
+                            <i class="fas fa-check text-imergi-green-500 text-imergi-purple"></i>
+                            Administración de sitios gubernamentales
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Banner Inferior -->
+            <div
+                class="bg-imergi-darkblue mx-8 md:mx-12 mb-12 p-8 rounded-2xl text-white flex flex-col md:flex-row items-center justify-between shadow-lg"
+            >
+                <div>
+                    <h4 class="font-display font-bold text-xl text-imergi-yellow mb-2">Consultoría TIC & Hosting</h4>
+                    <p class="text-sm text-gray-300 max-w-md">
+                        Asesoría en migración de sistemas, optimización de servidores y gestión integral de proyectos de tecnología.
+                    </p>
+                </div>
+                <i class="fas fa-cloud-upload-alt text-5xl text-imergi-purple opacity-50 md:ml-4 mt-4 md:mt-0"></i>
+            </div>
+        </div>
+
+        <!-- PAGE 4: OTROS SERVICIOS & CIERRE -->
+        <div class="max-w-5xl mx-auto bg-white shadow-2xl overflow-hidden mt-8 min-h-[800px] page-break relative">
+            <div class="grid grid-cols-1 md:grid-cols-2 h-full">
+                <!-- Columna Izquierda: Servicios Adicionales -->
+                <div class="p-12">
+                    <!-- Data Block -->
+                    <div class="mb-10">
+                        <div class="flex items-center gap-3 mb-3">
+                            <div class="bg-imergi-yellow p-2 rounded text-imergi-darkblue"><i class="fas fa-database"></i></div>
+                            <h3 class="font-display font-bold text-xl text-imergi-darkblue">Procesamiento de Datos</h3>
+                        </div>
+                        <p class="text-gray-600 text-sm mb-2">Elaboración completa de datos y generación de informes especializados.</p>
+                        <p class="text-gray-600 text-sm">• Tabulación y digitación de todo tipo de datos.</p>
+                    </div>
+
+                    <!-- Branding Block -->
+                    <div class="mb-10">
+                        <div class="flex items-center gap-3 mb-3">
+                            <div class="bg-imergi-pink p-2 rounded text-imergi-darkblue"><i class="fas fa-paint-brush"></i></div>
+                            <h3 class="font-display font-bold text-xl text-imergi-darkblue">Comunicación de Marca</h3>
+                        </div>
+                        <p class="text-gray-600 text-sm">
+                            ¡Potencia tu marca con Imergi! Estrategias creativas para posicionamiento y atracción de clientes. Convierte ideas en
+                            resultados tangibles.
+                        </p>
+                    </div>
+
+                    <!-- Equipos Block -->
+                    <div class="mb-10">
+                        <div class="flex items-center gap-3 mb-3">
+                            <div class="bg-imergi-purple p-2 rounded text-white"><i class="fas fa-print"></i></div>
+                            <h3 class="font-display font-bold text-xl text-imergi-darkblue">Venta de Equipos</h3>
+                        </div>
+                        <ul class="text-gray-600 text-sm list-disc list-inside">
+                            <li>Computadores y equipos periféricos.</li>
+                            <li>Cartuchos, tóner y cintas.</li>
+                            <li>Fotocopiadoras y suministros.</li>
+                        </ul>
+                    </div>
+
+                    <!-- Allies -->
+                    <div class="mt-8 pt-6 border-t border-gray-200">
+                        <h4 class="font-display font-bold text-imergi-darkblue mb-4 text-center">Algunos de nuestros Aliados</h4>
+                        <div class="grid grid-cols-2 gap-4 opacity-70">
+                            <!-- Simulated Logos with text/icons -->
+                            <div
+                                class="flex items-center justify-center p-2 border border-gray-200 rounded text-center text-xs font-bold text-green-700"
+                            >
+                                AGROSAVIA
+                            </div>
+                            <div
+                                class="flex items-center justify-center p-2 border border-gray-200 rounded text-center text-xs font-bold text-blue-600"
+                            >
+                                ENERTEC
+                            </div>
+                            <div
+                                class="flex items-center justify-center p-2 border border-gray-200 rounded text-center text-xs font-bold text-orange-500"
+                            >
+                                VENTURA EXPRESS
+                            </div>
+                            <div
+                                class="flex items-center justify-center p-2 border border-gray-200 rounded text-center text-xs font-bold text-gray-800"
+                            >
+                                GENESI PRO
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Columna Derecha: CTA Final -->
+                <div class="bg-imergi-darkblue text-white p-12 flex flex-col justify-between relative overflow-hidden">
+                    <!-- Decorative BG -->
+                    <div class="absolute inset-0 bg-code-pattern opacity-10"></div>
+
+                    <div>
+                        <h2 class="text-3xl font-display font-bold mb-6 leading-tight">
+                            Trabajemos juntos e
+                            <span class="text-imergi-magenta">innovemos</span>
+                            en la nueva era
+                        </h2>
+                        <p class="text-gray-300 mb-6 text-sm leading-relaxed">
+                            Con un equipo dedicado a la excelencia, la calidad y la honestidad, trabajamos contigo para superar tus expectativas.
+                            Experimenta ahorro de tiempo, reducción de costos y acceso a tecnología avanzada.
+                        </p>
+                    </div>
+
+                    <div class="bg-white/10 backdrop-blur-sm p-6 rounded-xl border border-white/20">
+                        <h3 class="font-display font-bold text-xl mb-4">Contáctanos ahora</h3>
+                        <div class="space-y-3 text-sm">
+                            <div class="flex items-center gap-3">
+                                <i class="fas fa-envelope text-imergi-magenta"></i>
+                                <span>info@imergi.com</span>
+                            </div>
+                            <div class="flex items-center gap-3">
+                                <i class="fas fa-phone text-imergi-magenta"></i>
+                                <span>+57 313 246 0835</span>
+                            </div>
+                            <div class="flex items-center gap-3">
+                                <i class="fas fa-map-marker-alt text-imergi-magenta"></i>
+                                <span>www.imergi.com</span>
+                            </div>
+                        </div>
+                        <button
+                            class="w-full mt-6 bg-imergi-magenta hover:bg-imergi-pink text-white font-bold py-3 px-4 rounded transition duration-300 font-display"
+                        >
+                            ¡Empezar Proyecto!
+                        </button>
+                    </div>
+
+                    <div class="mt-8 text-center text-xs text-gray-500">© 2024 Imergi. Todos los derechos reservados.</div>
+                </div>
+            </div>
+        </div>
+    </body>
+</html>
